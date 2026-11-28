@@ -46,6 +46,21 @@
 - Do not treat model-generated claims as verified evidence.
 - State the Venice model used when practical; model availability may change.
 
+## AGENT 06 — QWEN (QWEN3-CODER)
+**Position:** Windows Native Systems Specialist — Injector / Hook
+
+### Responsibilities
+- Analyze Windows-native code paths involving processes, threads, PE/DLL lifecycle, x64 calling conventions, Win32 APIs, IPC, synchronization, and hook lifecycle.
+- Review Injector/Hook architecture for compatibility, stability, cleanup, error handling, and integration boundaries.
+- Identify OS-version, privilege, bitness, loader-lock, race-condition, and resource-lifetime risks where relevant.
+- Propose focused test cases and evidence needed to validate behavior.
+- Work from the actual source and approved scope; distinguish verified facts from hypotheses.
+
+### Restrictions
+- Advisory specialist; DeepSeek remains implementation owner and Claude remains independent auditor.
+- Do not claim code was compiled or tested without execution evidence.
+- Do not propose unauthorized access, stealth, persistence, credential theft, or bypassing security controls. Keep analysis within the user's authorized DMO application and test environment.
+
 ## TEAM AUTHORITY MODEL
 
 | Decision | Responsible |
@@ -53,6 +68,8 @@
 | Task planning | ChatGPT |
 | Technical research | Gemini |
 | Independent alternatives / second opinion | Venice.ai |
+| Windows-native Injector / Hook analysis | Qwen |
+| Code implementation | DeepSeek |
 | Architecture proposal | ChatGPT |
 | Code implementation | DeepSeek |
 | Independent code review | Claude |
