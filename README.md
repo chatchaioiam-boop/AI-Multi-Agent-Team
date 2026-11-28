@@ -1,16 +1,17 @@
 # AI Multi-Agent Team
 
-Shared workspace for a five-agent AI software development team.
+Shared workspace for a six-agent AI software development team.
 
 ## 1. Project Overview
 
-This repository coordinates five AI agents. The current collaboration mode uses their free web interfaces with manual hand-off; GitHub is the shared record of requirements, decisions, and deliverables.
+This repository coordinates six AI agents. The current collaboration mode uses their free web interfaces with manual hand-off; GitHub is the shared record of requirements, decisions, and deliverables.
 
 - **ChatGPT:** Chief Architect and Team Leader
 - **Gemini:** Research and Intelligence
 - **Venice.ai:** Independent Strategy and Alternative-Solution Analysis
 - **DeepSeek:** Software Engineering and Implementation
 - **Claude:** Independent Code Review and QA
+- **Qwen (Qwen3-Coder):** Windows Native Systems Specialist — Injector / Hook
 
 The user remains the project owner and has final approval authority.
 
@@ -47,6 +48,12 @@ The user remains the project owner and has final approval authority.
 - Separate sourced facts from inference.
 - Do not replace Claude's code/security audit.
 
+### Qwen — Windows Native Systems Specialist
+- Analyze Windows process/thread lifecycle, PE/DLL loading concepts, x64 ABI, Win32 APIs, IPC, synchronization, and hook lifecycle.
+- Review Injector/Hook design for compatibility, stability, cleanup, and failure handling.
+- Produce focused design notes, risk lists, and test cases; do not claim runtime validation without evidence.
+- Do not independently authorize injection into third-party processes or bypass security controls; keep work within the user's authorized DMO application and test environment.
+
 ### DeepSeek — Developer Agent
 - Implement only approved specifications.
 - Prepare unified diffs, explain implementation decisions, and identify regressions.
@@ -64,14 +71,15 @@ The user remains the project owner and has final approval authority.
 2. ChatGPT analyzes the task and delegates research.
 3. Gemini researches technical options and records evidence.
 4. Venice provides an independent analysis and alternative approaches.
-5. ChatGPT reconciles findings and prepares the specification.
-6. User approves the implementation scope.
-7. DeepSeek produces the implementation and unified diff.
-8. Claude independently audits the proposed changes.
-9. If FAIL, DeepSeek revises the patch and Claude reviews again (maximum two revision rounds).
-10. ChatGPT prepares the final report.
-11. User approves the final patch.
-12. Changes are applied, tested, and released.
+5. Qwen reviews Windows-native Injector/Hook design when the task touches those components.
+6. ChatGPT reconciles findings and prepares the specification.
+7. User approves the implementation scope.
+8. DeepSeek produces the implementation and unified diff.
+9. Claude independently audits the proposed changes.
+10. If FAIL, DeepSeek revises the patch and Claude reviews again (maximum two revision rounds).
+11. ChatGPT prepares the final report.
+12. User approves the final patch.
+13. Changes are applied, tested, and released.
 
 ## 5. Repository Structure
 
@@ -84,7 +92,8 @@ The user remains the project owner and has final approval authority.
     ├── 04_CLAUDE/
     ├── 05_SHARED/
     ├── 06_FINAL/
-    └── 07_VENICE/
+    ├── 07_VENICE/
+    └── 08_QWEN/
 
 - 00_MANAGER/ — Team rules, roles, task template, decisions, reports.
 - 01_GEMINI/ — Research, technical comparisons, evidence.
@@ -103,11 +112,11 @@ The user remains the project owner and has final approval authority.
 4. Give Venice the same requirements plus Gemini's report. Ask it to challenge assumptions and propose alternatives independently.
 5. Save Venice's report in 07_VENICE/.
 6. Ask ChatGPT to reconcile both analyses and prepare the specification.
-7. Send the approved specification to DeepSeek.
-8. Save the proposed patch in 03_DEEPSEEK/CODE_PATCH.md.
-9. Send the patch and relevant source context to Claude.
-10. Save review findings in 04_CLAUDE/.
-11. Ask ChatGPT to prepare the final report.
+8. Send the approved specification to DeepSeek.
+9. Save the proposed patch in `03_DEEPSEEK/CODE_PATCH.md`.
+10. Send the patch and relevant source context to Claude.
+11. Save review findings in `04_CLAUDE/`.
+12. Ask ChatGPT to prepare the final report.
 
 Always transfer relevant source code and reports needed by each agent. Do not assume an agent can access this private repository automatically.
 
@@ -131,13 +140,15 @@ Venice's free web interface currently advertises 10 text prompts per day. API ac
 - ChatGPT: https://chatgpt.com/
 - Gemini: https://gemini.google.com/
 - Venice.ai: https://venice.ai/
+- Qwen: https://qwen.ai/
+- Qwen3-Coder model: https://github.com/QwenLM/Qwen3-Coder
 - DeepSeek: https://chat.deepseek.com/
 - Claude: https://claude.ai/
 - GitHub: https://github.com/
 
 ---
 
-**Project status:** Five-agent workspace configured; manual collaboration
+**Project status:** Six-agent workspace configured; manual collaboration
 **Budget target:** 0 USD
 **Collaboration mode:** Manual hand-off
 **Final decision authority:** User
